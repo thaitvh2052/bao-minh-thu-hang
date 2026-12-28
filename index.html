@@ -315,8 +315,6 @@ body.has-cart .float-call{right:82px}
 .app-overlay[hidden]{display:none}
 .app-overlay .phone{width:340px;max-width:94vw;border-radius:30px}
 .app-overlay .screen{border-radius:22px;height:min(640px,calc(100dvh - 52px))}
-.app-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:44px;height:44px;border:0;border-radius:10px;background:#fff;color:var(--red);font-size:19px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.3);z-index:2}
-.app-close:hover{background:var(--red);color:#fff}
 body.app-open{overflow:hidden}
 @media(max-width:480px){.app-fab{top:auto;bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:11px 7px;font-size:12px}}
 
@@ -907,7 +905,6 @@ body.app-open{overflow:hidden}
 </footer>
 
 <div class="app-overlay" id="appOverlay" role="dialog" aria-modal="true" aria-label="App Đại lý Bảo Minh Thu Hằng" hidden>
-  <button class="app-close" id="appClose" type="button" aria-label="Đóng App">✕</button>
       <div class="phone" aria-label="Mô phỏng App Đại lý Bảo Minh Thu Hằng">
         <div class="screen">
           <div class="app-head">
@@ -1872,14 +1869,15 @@ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
 
 /* Separate App overlay: side tab opens it, links inside close it first */
 var appOverlay=document.getElementById('appOverlay');
-function openApp(){appOverlay.hidden=false;document.body.classList.add('app-open');document.getElementById('appClose').focus();}
+function openApp(){appOverlay.hidden=false;document.body.classList.add('app-open');}
 function closeApp(){
   var cp=document.getElementById('cartPage');
   if(cp&&!cp.hidden&&cp.classList.contains('in-app')&&typeof closeCart==='function')closeCart();
   appOverlay.hidden=true;document.body.classList.remove('app-open');
 }
 document.getElementById('appFab').addEventListener('click',openApp);
-document.getElementById('appClose').addEventListener('click',closeApp);
+/* Không nút ✕ góc phải trên (che nút menu ☰ của App): về Web bằng nút Web ở thanh dưới App,
+   hoặc bấm ra ngoài khung App / phím Escape */
 appOverlay.addEventListener('click',function(e){if(e.target===appOverlay)closeApp();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!appOverlay.hidden&&document.getElementById('cartPage').hidden)closeApp();});
 document.querySelectorAll('[data-open-app]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openApp();});});
