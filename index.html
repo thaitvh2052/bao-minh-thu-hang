@@ -751,8 +751,8 @@ body.app-open{overflow:hidden}
 .im-login-links button{border:0;background:none;color:var(--brand);font-weight:700;cursor:pointer;padding:6px 2px;min-height:38px}
 .im-login-note{text-align:center;color:var(--muted);font-size:12.5px;margin:10px 0 0}
 .im-login-card.shake{animation:imShake .3s ease 2}
-/* Quản lý khách hàng / Hiệu quả bán hàng: hai trang rời nhau, so le nhau.
-   Hai thẻ nằm cố định một chỗ, bấm qua lại không nhảy tới nhảy lui.
+/* Quản lý khách hàng / Hiệu quả bán hàng / Hướng dẫn: ba trang rời nhau, so le nhau.
+   Ba thẻ nằm cố định một chỗ, bấm qua lại không nhảy tới nhảy lui.
    Trang đang hiện hành nằm NGOÀI (phía trước): thẻ + trang cùng màu trắng,
    thẻ phủ qua mép trên của trang nên dính liền một khối, không viền ngăn.
    Trang không chọn nằm TRONG (phía sau): thẻ + trang phía sau cùng màu xám,
@@ -773,7 +773,7 @@ body.app-open{overflow:hidden}
   border:1.8px solid #d8c6cb;border-bottom:0;color:#3c454d;
   background-image:linear-gradient(180deg,#faf6f7 0%,#f3e8ea 34%,#ead7db 68%,#e2c6cc 100%);
   background-size:100% 230%;background-position:50% 0%;
-  font-weight:800;font-size:15.5px;padding:12px 26px 24px;border-radius:14px 14px 0 0;
+  font-weight:800;font-size:15.5px;padding:12px 20px 24px;border-radius:14px 14px 0 0;
   cursor:pointer;min-height:60px;
   transition:background-position .55s ease,color .3s ease,border-color .3s ease,text-shadow .3s ease}
 .im-tab:not(.logout)::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -782,6 +782,7 @@ body.app-open{overflow:hidden}
 .im-tab svg{width:21px;height:21px;flex:0 0 auto;color:#5d666e;transition:color .3s ease}
 #imTabCustomers{margin-left:18px}
 #imTabProductivity{margin-left:0}
+#imTabGuide{margin-left:0}
 .im-tab:not(.logout):hover,.im-tab:not(.logout):focus-visible{
   background-position:50% 88%;color:#c8102e;border-color:#f0aebd;
   text-shadow:0 0 16px rgba(236,44,122,.45)}
@@ -804,12 +805,6 @@ body.app-open{overflow:hidden}
 .im-tab.on svg{color:var(--brand)}
 .im-tab.on:hover,.im-tab.on:focus-visible{background-position:50% 72%;color:#d81b60;border-color:#f0aebd}
 .im-tab.on:active{background-position:50% 100%}
-.im-tab.guide{margin-left:auto;align-self:flex-end;z-index:5;min-height:42px;
-  padding:9px 17px;border-radius:11px;background:#fff;border:1.8px solid var(--pink);color:#c2185b;
-  box-shadow:0 4px 12px rgba(236,44,122,.14);font-size:14.5px;margin-bottom:26px}
-.im-tab.guide svg{color:var(--pink)}
-.im-tab.guide:hover,.im-tab.guide[aria-expanded="true"]{background:#fdeef4}
-.im-tab.guide+.im-tab.drive{margin-left:0}
 .im-guide ol{margin:0 0 14px;padding-left:22px;display:grid;gap:9px;color:#3c454d;font-size:14.5px;line-height:1.65}
 .im-guide ol b{color:var(--brand-dark)}
 /* Hướng dẫn nối Drive: bấm mới sổ ra, code mẫu dán sẵn kèm nút sao chép */
@@ -994,16 +989,16 @@ button.dg-go{background:none;border:0;font:inherit;text-align:left;min-height:0}
   .im-folder{margin:56px 10px 12px 0}
   .im-folder-back{inset:44px -9px -9px 9px}
   .im-folder-sheet{padding:24px 12px 14px}
-  .im-tabs{gap:8px}
-  .im-tab{flex:1 1 0;justify-content:center;font-size:13px;padding:11px 8px 22px;min-height:54px;gap:6px;white-space:nowrap}
-  .im-tab svg{width:18px;height:18px}
+  .im-tabs{gap:7px}
+  .im-tab{flex:1 1 0;min-width:0;flex-direction:column;justify-content:flex-start;text-align:center;
+    font-size:12px;line-height:1.3;padding:10px 4px 22px;min-height:78px;gap:4px;white-space:normal}
+  .im-tab svg{width:17px;height:17px}
+  .im-tab .im-tab-line{display:block}
   #imTabCustomers{margin-left:8px}
-  #imTabProductivity{margin-left:0}
-  .im-tab.logout{position:absolute;top:-54px;right:2px;flex:none;padding:8px 14px;min-height:40px;margin:0}
-  .im-tab.drive{position:absolute;top:-54px;right:102px;flex:none;padding:8px 9px;min-height:40px;margin:0;font-size:12.5px;gap:5px}
+  #imTabProductivity,#imTabGuide{margin-left:0}
+  .im-tab.logout{position:absolute;top:-54px;right:2px;flex:none;flex-direction:row;padding:8px 14px;min-height:40px;margin:0}
+  .im-tab.drive{position:absolute;top:-54px;right:102px;flex:none;flex-direction:row;white-space:nowrap;padding:8px 9px;min-height:40px;margin:0;font-size:12.5px;gap:5px}
   .im-tab.drive svg{width:16px;height:16px}
-  .im-tab.guide{position:absolute;top:-54px;right:242px;flex:none;padding:8px 9px;min-height:40px;margin:0;font-size:12.5px;gap:5px}
-  .im-tab.guide svg{width:16px;height:16px}
   .im-login-card{padding:24px 18px 20px}
   .im-stats{grid-template-columns:repeat(3,1fr)}
   .im-form{grid-template-columns:1fr 1fr}
@@ -1594,29 +1589,14 @@ button.dg-go{background:none;border:0;font:inherit;text-align:left;min-height:0}
       <div class="im-folder-back" aria-hidden="true"></div>
       <div class="im-folder-paper" aria-hidden="true"></div>
       <nav class="im-tabs" aria-label="Mục quản lý nội bộ">
-        <button class="im-tab on" type="button" id="imTabCustomers" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Quản lý</button>
-        <button class="im-tab" type="button" id="imTabProductivity" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>Hiệu quả bán hàng</button>
-        <button class="im-tab guide" type="button" id="imGuideBtn" aria-expanded="false" aria-controls="imGuideBox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 0 1 12 7.5c1.4 0 2.5 1 2.5 2.2 0 1.7-2.3 2-2.3 3.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>Hướng dẫn</button>
+        <button class="im-tab on" type="button" id="imTabCustomers" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span><span class="im-tab-line">Quản lý</span> <span class="im-tab-line">khách hàng</span></span></button>
+        <button class="im-tab" type="button" id="imTabProductivity" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg><span><span class="im-tab-line">Hiệu quả</span> <span class="im-tab-line">bán hàng</span></span></button>
+        <button class="im-tab" type="button" id="imTabGuide" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 0 1 12 7.5c1.4 0 2.5 1 2.5 2.2 0 1.7-2.3 2-2.3 3.5"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span><span class="im-tab-line">Hướng dẫn</span></span></button>
         <button class="im-tab drive" type="button" id="imDriveSync" title="Đồng bộ dữ liệu với Google Drive của Thu Hằng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.96A6 6 0 0 0 6.2 8.6 4.5 4.5 0 0 0 7 18Z"/><path d="M12 12v6M9.5 15.5 12 13l2.5 2.5"/></svg>Đồng bộ Drive</button>
         <button class="im-tab logout" type="button" id="imLogout">Đăng xuất</button>
       </nav>
       <div class="im-folder-sheet">
       <div class="im-view" id="imViewCustomers">
-      <div class="im-box im-guide" id="imGuideBox" hidden>
-        <h3>Hướng dẫn dùng Quản lý nội bộ</h3>
-        <ol>
-          <li><b>Khách chốt gói:</b> xem ở mục “Chốt gói từ khách” phía dưới, bấm Gọi hoặc Nhắn Zalo cho khách, rồi đổi trạng thái theo tiến trình tư vấn.</li>
-          <li><b>Đã cấp hợp đồng:</b> bấm “Đưa vào danh sách khách” ở dòng chốt gói đó, nhập thêm số hợp đồng, giá trị hợp đồng và kỳ đóng phí, rồi bấm “Lưu khách hàng”.</li>
-          <li><b>Thêm khách:</b> từng khách thì điền khung “Thêm từng khách hàng đã mua bảo hiểm”; nhiều khách cùng lúc thì dùng khung File khách hàng: tải file Excel, điền khách, rồi nạp dữ liệu khách hàng.</li>
-          <li><b>Lưu dữ liệu:</b> bấm “Đồng bộ Drive” ở trên (hoặc mở mục ngay dưới) làm bảng hướng dẫn 8 bước một lần, dán link Web app + mật khẩu đồng bộ vào khung cuối bảng là khách hàng và chốt gói tự nằm trong Google Drive của Thu Hằng: sửa, xóa, đổi trạng thái xong trang tự đồng bộ lên, mở máy khác bấm “Tải dữ liệu từ Drive về” là lấy về — không cần kéo file tay nữa. Gửi link Web app cho Muse gắn cứng vào trang thì khách chốt gói trên máy của khách cũng tự vào Drive của Thu Hằng.</li>
-          <li><b>Hiệu quả bán hàng:</b> qua thẻ “Hiệu quả bán hàng”, gõ số ngày bất kỳ hoặc chọn Từ ngày – Đến ngày, xem Doanh thu hoặc Số hợp đồng, cần in báo cáo thì bấm “Xuất file Excel”.</li>
-        </ol>
-        <details class="im-drive-guide" id="imDriveGuide">
-          <summary>Nối Google Drive tự động — làm một lần, khoảng 3 phút</summary>
-          <div id="imDriveGuideBody"></div>
-        </details>
-        <button class="btn btn-outline" type="button" id="imGuideClose">Đóng hướng dẫn</button>
-      </div>
       <p class="im-note im-drive-status" id="imDriveStatus" role="status"></p>
       <form class="im-drive-auth" id="imDriveAuth" hidden>
         <label for="imDriveKey">Mật khẩu đồng bộ Drive</label>
@@ -1808,10 +1788,28 @@ button.dg-go{background:none;border:0;font:inherit;text-align:left;min-height:0}
           <div class="im-tools" style="margin-top:16px">
             <button class="btn btn-blue" type="button" id="imExportXlsx2">📗 Xuất file Excel (.xlsx)</button>
           </div>
-          <p class="im-note">Doanh thu quy đổi / năm tính từ phí mỗi kỳ: đóng hàng tháng × 12, hàng quý × 4, hàng năm và một lần giữ nguyên. Số liệu tự tính từ danh sách khách hàng đã nhập ở mục Quản lý.</p>
+          <p class="im-note">Doanh thu quy đổi / năm tính từ phí mỗi kỳ: đóng hàng tháng × 12, hàng quý × 4, hàng năm và một lần giữ nguyên. Số liệu tự tính từ danh sách khách hàng đã nhập ở mục Quản lý khách hàng.</p>
           <div class="im-msg" id="imMsg2" role="status"></div>
         </div>
       </div><!-- /imViewProductivity -->
+
+      <div class="im-view" id="imViewGuide" hidden>
+      <div class="im-box im-guide" id="imGuideBox">
+        <h3>Hướng dẫn dùng Quản lý nội bộ</h3>
+        <ol>
+          <li><b>Khách chốt gói:</b> ở tab “Quản lý khách hàng”, xem mục “Chốt gói từ khách”, bấm Gọi hoặc Nhắn Zalo cho khách, rồi đổi trạng thái theo tiến trình tư vấn.</li>
+          <li><b>Đã cấp hợp đồng:</b> bấm “Đưa vào danh sách khách” ở dòng chốt gói đó, nhập thêm số hợp đồng, giá trị hợp đồng và kỳ đóng phí, rồi bấm “Lưu khách hàng”.</li>
+          <li><b>Thêm khách:</b> từng khách thì điền khung “Thêm từng khách hàng đã mua bảo hiểm”; nhiều khách cùng lúc thì dùng khung File khách hàng: tải file Excel, điền khách, rồi nạp dữ liệu khách hàng.</li>
+          <li><b>Nhắc việc và tìm khách:</b> khung “Nhắc việc” ở tab “Quản lý khách hàng” tự liệt kê khách sắp tới ngày đóng phí / sắp hết hạn trong 30 ngày tới; cần tìm một khách thì gõ tên, điện thoại, gói hoặc số hợp đồng vào ô tìm kiếm, hoặc lọc theo tình trạng ở khung “Danh sách khách hàng &amp; hợp đồng”.</li>
+          <li><b>Hiệu quả bán hàng:</b> qua tab “Hiệu quả bán hàng” ở trên, gõ số ngày bất kỳ hoặc chọn Từ ngày – Đến ngày, xem Doanh thu hoặc Số hợp đồng, cần in báo cáo thì bấm “Xuất file Excel”.</li>
+          <li><b>Lưu dữ liệu:</b> mở mục “Nối Google Drive tự động” ngay dưới, làm bảng hướng dẫn 8 bước một lần, dán link Web app + mật khẩu đồng bộ vào khung cuối bảng là khách hàng và chốt gói tự nằm trong Google Drive của Thu Hằng: sửa, xóa, đổi trạng thái xong trang tự đồng bộ lên, mở máy khác bấm “Tải dữ liệu từ Drive về” là lấy về — không cần kéo file tay nữa. Muốn đẩy lên ngay thì bấm “Đồng bộ Drive” ở góc trên. Gửi link Web app cho Muse gắn cứng vào trang thì khách chốt gói trên máy của khách cũng tự vào Drive của Thu Hằng.</li>
+        </ol>
+        <details class="im-drive-guide" id="imDriveGuide">
+          <summary>Nối Google Drive tự động — làm một lần, khoảng 3 phút</summary>
+          <div id="imDriveGuideBody"></div>
+        </details>
+      </div>
+      </div><!-- /imViewGuide -->
       </div><!-- /im-folder-sheet -->
       </div><!-- /im-folder -->
     </div>
@@ -3193,7 +3191,7 @@ renderChot();
       " đến " + fmtDate($("imChartTo").value) + ": bán được " + tot.count +
       " hợp đồng. Doanh thu tính theo phí mỗi kỳ của hợp đồng có ngày bắt đầu trong khoảng này" +
       (tot.count === 0
-        ? ". Anh chị chọn khoảng ngày khác, hoặc nạp dữ liệu khách hàng ở mục Quản lý nhé."
+        ? ". Anh chị chọn khoảng ngày khác, hoặc nạp dữ liệu khách hàng ở mục Quản lý khách hàng nhé."
         : "; cột vàng là " + (mode === "day" ? "ngày" : mode === "week" ? "tuần" : "tháng") +
           " bán tốt nhất, rê chuột hoặc chạm giữ vào cột để xem chi tiết.");
   }
@@ -3254,7 +3252,7 @@ renderChot();
         '<span class="im-bar-track"><span class="im-bar-fill" style="display:block;width:' +
         (max ? Math.round(g.count / max * 100) : 0) + '%"></span></span>' +
         '<span class="n">' + g.count + ' hợp đồng</span></div>';
-    }).join("") : '<p style="color:var(--muted);font-weight:600;margin:0">Chưa có khách hàng nào. Thêm khách ở mục Quản lý, số liệu hiệu quả bán hàng sẽ tự hiện ở đây.</p>';
+    }).join("") : '<p style="color:var(--muted);font-weight:600;margin:0">Chưa có khách hàng nào. Thêm khách ở mục Quản lý khách hàng, số liệu hiệu quả bán hàng sẽ tự hiện ở đây.</p>';
     $("imProdTable").innerHTML = p.groups.length ? p.groups.map(function(g){
       return '<tr><td><b>' + esc(g.name) + '</b></td><td>' + g.count + '</td><td>' + g.active +
         '</td><td>' + fmtMoney(g.fee) + '</td><td><b>' + fmtMoney(g.yearly) + '</b></td></tr>';
@@ -3771,9 +3769,7 @@ renderChot();
   /* Bấm Đồng bộ Drive khi chưa nối: mở thẳng bảng hướng dẫn này,
      giống hộp Đồng bộ Drive ở các trang kia. */
   function openDriveGuide(){
-    showTab("customers");
-    $("imGuideBox").hidden = false;
-    $("imGuideBtn").setAttribute("aria-expanded", "true");
+    showTab("guide");
     var d = $("imDriveGuide");
     d.open = true;
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -4435,7 +4431,7 @@ renderChot();
       ["7. Giá trị hợp đồng và Phí mỗi kỳ gõ số VNĐ. Phí mỗi kỳ gõ đúng số phải đóng mỗi kỳ.",""],
       ["8. Nhắc đóng phí gõ “Có” hoặc “Không” (để trống là Có).",""],
       ["9. Số hợp đồng đã có trong danh sách sẽ tự bỏ qua, không lưu trùng.",""],
-      ["10. Điền xong, vào mục Quản lý → “Nạp danh sách khách hàng theo file” → bấm “Nạp dữ liệu khách hàng” và chọn file này.",""]
+      ["10. Điền xong, vào mục Quản lý khách hàng → “Nạp danh sách khách hàng theo file” → bấm “Nạp dữ liệu khách hàng” và chọn file này.",""]
     ];
     var bytes = buildXlsx([
       {name:"Khách hàng", rows:rows, headerRows:1, filter:true, widths:XLSX_WIDTHS},
@@ -4785,31 +4781,24 @@ renderChot();
     var r = checkLoginUser();
     if(r.state === "ok") this.value = formatPhoneVN(r.digits);
   });
+  /* Ba tab rời nhau: Quản lý khách hàng / Hiệu quả bán hàng / Hướng dẫn */
   function showTab(which){
-    var prod = which === "productivity";
-    $("imViewCustomers").hidden = prod;
-    $("imViewProductivity").hidden = !prod;
-    $("imTabCustomers").classList.toggle("on", !prod);
-    $("imTabProductivity").classList.toggle("on", prod);
-    $("imTabCustomers").setAttribute("aria-pressed", String(!prod));
-    $("imTabProductivity").setAttribute("aria-pressed", String(prod));
-    $("imFolder").setAttribute("data-active", prod ? "productivity" : "customers");
-    if(prod) renderProductivity();
+    var tabs = {customers:"imTabCustomers", productivity:"imTabProductivity", guide:"imTabGuide"};
+    var views = {customers:"imViewCustomers", productivity:"imViewProductivity", guide:"imViewGuide"};
+    if(!tabs[which]) which = "customers";
+    Object.keys(tabs).forEach(function(key){
+      var on = key === which;
+      $(views[key]).hidden = !on;
+      $(tabs[key]).classList.toggle("on", on);
+      $(tabs[key]).setAttribute("aria-pressed", String(on));
+    });
+    $("imFolder").setAttribute("data-active", which);
+    if(which === "productivity") renderProductivity();
     overlay.querySelector(".im-panel").scrollTop = 0;
   }
   $("imTabCustomers").addEventListener("click", function(){ showTab("customers"); });
-  function setGuide(open){
-    $("imGuideBox").hidden = !open;
-    $("imGuideBtn").setAttribute("aria-expanded", String(open));
-    if(open) $("imGuideBox").scrollIntoView({behavior:"smooth", block:"start"});
-  }
-  $("imGuideBtn").addEventListener("click", function(){
-    var willOpen = $("imGuideBox").hidden;
-    if(willOpen) showTab("customers");
-    setGuide(willOpen);
-  });
-  $("imGuideClose").addEventListener("click", function(){ setGuide(false); $("imGuideBtn").focus(); });
   $("imTabProductivity").addEventListener("click", function(){ showTab("productivity"); });
+  $("imTabGuide").addEventListener("click", function(){ showTab("guide"); });
   var eyeOpen = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
   var eyeClosed = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.9 4.24A9.5 9.5 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3.5 8 10 8a9.7 9.7 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/></svg>';
   Array.prototype.forEach.call(document.querySelectorAll(".im-eye"), function(btn){
